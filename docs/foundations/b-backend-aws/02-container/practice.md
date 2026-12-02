@@ -289,4 +289,4 @@ colima stop    # Colima の場合
 - [ ] 片付けをした
 - [ ] 自分で足した 3 つを試した
 
-次: B-3 AWS の基本（未執筆）
+次: [B-3 理論: AWS の基本](../03-aws-basics/theory.md)

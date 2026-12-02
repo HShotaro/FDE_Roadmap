@@ -496,4 +496,4 @@ uv run mypy foundations/a1
 - [ ] 型を間違えたとき、pytest と mypy がそれぞれどう振る舞うかを確かめた
 - [ ] 自分で足した 3 つの機能に、テストがある
 
-次: A-2 表のデータを扱う（pandas）（未執筆）
+次: [A-2 理論: 表のデータを扱う（pandas）](../02-pandas/theory.md)

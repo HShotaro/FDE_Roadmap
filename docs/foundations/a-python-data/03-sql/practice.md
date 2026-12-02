@@ -645,4 +645,4 @@ def count_orders_for_model(con: duckdb.DuckDBPyConnection, model_number: str) ->
 - [ ] q07〜q09 と、そのテストを足した
 - [ ] パラメータで渡す版と埋め込む版の違いを、自分で確かめた
 
-次: A-4 データの品質と再現性（未執筆）
+次: [A-4 理論: データの品質と再現性](../04-quality/theory.md)

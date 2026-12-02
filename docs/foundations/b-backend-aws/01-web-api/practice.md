@@ -603,4 +603,4 @@ MINATO_BACKEND=minato uv run uvicorn foundations.b1.app:app
 - [ ] （任意）本物につなぎ、形が同じこと・時間・マスキングを確かめた
 - [ ] 自分で足した 3 つに、テストがある
 
-次: B-2 コンテナ（未執筆）
+次: [B-2 理論: コンテナ](../02-container/theory.md)

@@ -12,7 +12,7 @@
 | 3 | [AWS の基本](03-aws-basics/theory.md) | よく触るサービス、アカウントと root、リージョンとデータの所在、IAM と最小権限、一時的な権限とロール、VPC、料金と予算、記録、顧客のアカウントでの作法 | [練習用のアカウントを整え、API のための最小権限のロールを作って模擬試験で確かめる](03-aws-basics/practice.md)（AWS の操作は未検証） |
 | 4 | [デプロイ](04-deploy/theory.md) | 全体の構成、動かす場所の選び方、ECS の用語、2 つのロール、ロードバランサーとセキュリティグループの鎖、ネットワークの選び方、設定と秘密、入れ替えと戻し方、費用 | [API を ECS にデプロイし、API キー無しで Bedrock を呼び、壊れた版から自動で戻ることを確かめる](04-deploy/practice.md)（AWS の操作は未検証） |
 | 5 | [インフラをコードにする（Terraform）](05-terraform/theory.md) | コードにする理由、あるべき姿を書く、部品、状態ファイル、plan の読み方、鶏と卵、変数と環境、ドリフト、壊さない守り、引き継ぎ | [B-4 の構成を Terraform で作り直し、ドリフトと状態ファイルを体験して 1 コマンドで片付ける](05-terraform/practice.md)（Terraform と AWS の操作は未検証） |
-| 6 | 運用 | 構造化ログ、CloudWatch のメトリクスとアラーム、CI/CD（GitHub Actions） | ログとアラームを足し、push でデプロイされるようにする |
+| 6 | [運用](06-operations/theory.md) | 動かし続けるために要るもの、構造化ログ、ログの保存と費用、メトリクスとアラーム、しきい値と通知、CI/CD、鍵を持たない（OIDC）、承認と environment、顧客の環境で | [ログとアラームを足し、push でデプロイされるようにする](06-operations/practice.md)（Terraform・AWS・GitHub Actions の実行は未検証） |
 
 ## 前提
 

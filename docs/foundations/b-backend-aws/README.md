@@ -7,7 +7,7 @@
 
 | # | 章 | 理論 | 実践 |
 |---|---|---|---|
-| 1 | Web API の基本 | HTTP、REST、状態の持ち方、FastAPI、非同期、OpenAPI | オペレーター補助を FastAPI の API にする |
+| 1 | [Web API の基本](01-web-api/theory.md) | HTTP（メソッド・状態コード・冪等性）、設計（エラーの形・版）、状態を持たない、FastAPI と依存の差し替え、同期と非同期、失敗の伝え方、ログ | [オペレーター補助を FastAPI の API にし、偽物と本物を差し替えられるようにする](01-web-api/practice.md) |
 | 2 | コンテナ | Docker、イメージとコンテナ、依存の固定、設定と秘密情報の渡し方 | API をコンテナにして手元で動かす |
 | 3 | AWS の基本 | アカウント、IAM（ユーザー・ロール・ポリシー）、リージョン、VPC、料金と予算 | 作業用の権限と、予算のアラートを作る |
 | 4 | デプロイ | ECS（Fargate）と Lambda の選び方、ロードバランサー、Secrets Manager、S3 | コンテナを ECS にデプロイし、Bedrock を呼ぶ |

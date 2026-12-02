@@ -608,4 +608,4 @@ uv run python -m foundations.a2.analyze
 - [ ] 顧客に確かめることを、数字が大きく動く順に一覧にした
 - [ ] 自分で足した 3 つの集計がある
 
-次: A-3 SQL（未執筆）
+次: [A-3 理論: SQL](../03-sql/theory.md)

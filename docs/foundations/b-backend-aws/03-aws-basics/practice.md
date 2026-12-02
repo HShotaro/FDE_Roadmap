@@ -372,4 +372,4 @@ uv run 03/review.py it foundations/b3/access-request.md
 - [ ] CloudTrail で、自分の操作の記録を見た
 - [ ] 顧客への権限の依頼文を書き、情シス課長役の意見で直した
 
-次: B-4 デプロイ（未執筆）
+次: [B-4 理論: デプロイ](../04-deploy/theory.md)

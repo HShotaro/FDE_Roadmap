@@ -2,9 +2,9 @@
 
 [理論](theory.md) を読み、確認問題に答えてから始める。
 
-> **この章は、執筆のときに Terraform を実行しておらず、実際の AWS でも確かめていない**。
-> 確かめたのは、HCL の構文（構文解析器で読めること）、参照の抜けが無いこと、使う AWS CLI のコマンドとオプションの名前だけ。
-> `terraform validate` や `plan` でエラーや想定と違う結果が出たら、エラーの文と Terraform の AWS プロバイダーの文書で直し、直したことを `notes.md` に書く。
+> **この章は、執筆のときに `plan`・`apply` を実行しておらず、実際の AWS でも確かめていない**。
+> 確かめたのは、この本文のコード（手順 11 の `backend "s3"` を足した形も）が `terraform init -backend=false`・`fmt -check`・`validate` を通ること（Terraform 1.17.3、AWS プロバイダー 6.74.0。2026 年 12 月）と、使う AWS CLI のコマンドとオプションの名前だけ。
+> `validate` は AWS につながずに、書き方・参照・項目の名前と型を確かめる。権限の不足や AWS の側の制約は、`plan`・`apply` で初めて分かる。エラーや想定と違う結果が出たら、エラーの文と Terraform の AWS プロバイダーの文書で直し、直したことを `notes.md` に書く。
 
 > **作った構成には、動かしている間ずっと費用がかかる**（B-4 と同じ）。1 日で手順 12 の片付けまで終える。
 
@@ -471,10 +471,10 @@ terraform validate
 ```hcl
 # terraform.tfvars にコピーして値を入れる。terraform.tfvars はリポジトリに入れない（自分の IP アドレスが入るため）
 
-allowed_cidr  = "203.0.113.10/32"   # 自分の IP アドレス/32（curl -s https://checkip.amazonaws.com で調べる）
-image_tag     = "abc1234"           # git rev-parse --short HEAD
-desired_count = 0                   # 最初は 0。イメージを置いてから 1 にする
-backend       = "fake"              # fake か minato
+allowed_cidr  = "203.0.113.10/32" # 自分の IP アドレス/32（curl -s https://checkip.amazonaws.com で調べる）
+image_tag     = "abc1234"         # git rev-parse --short HEAD
+desired_count = 0                 # 最初は 0。イメージを置いてから 1 にする
+backend       = "fake"            # fake か minato
 
 model_arns = [
   "arn:aws:bedrock:ap-northeast-1::foundation-model/（使うモデル ID）",

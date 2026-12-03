@@ -45,5 +45,5 @@ D は、本編を終えてから進める。ベクトル検索、エージェン
 
 | 章 | 状態 |
 |---|---|
-| A（A-1〜A-5）、B（B-1〜B-6）、D-1 | 本文あり（B-3〜B-6 の AWS の操作、B-5・B-6 の Terraform の実行、B-6 の GitHub Actions の実行、D-1 の Ollama と Gemma の実行は未検証） |
+| A（A-1〜A-5）、B（B-1〜B-6）、D-1 | 本文あり（B-3〜B-6 の AWS の操作、B-5・B-6 の Terraform の `plan`・`apply`（`validate` は確認済み）、B-6 の GitHub Actions の実行、D-1 の Ollama と Gemma の実行は未検証） |
 | ほか | 章立てのみ。順に本文を書く |

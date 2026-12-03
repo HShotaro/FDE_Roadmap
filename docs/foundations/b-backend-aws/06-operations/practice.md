@@ -2,9 +2,9 @@
 
 [理論](theory.md) を読み、確認問題に答えてから始める。
 
-> **この章は、執筆のときに Terraform・AWS・GitHub Actions を実行していない**。
-> 確かめたのは、Python のコード（テストと mypy、手元で API を動かして全部の行が JSON になること、氏名がログに出ないこと）、HCL の構文と参照の抜けが無いこと、ワークフローの YAML の形とアクションの入力の名前だけ。
-> `terraform validate`・`plan`・ワークフローの実行でエラーや想定と違う結果が出たら、エラーの文と、各道具の文書（Terraform の AWS プロバイダー、GitHub Actions、各アクションの README）で直し、直したことを `notes.md` に書く。
+> **この章は、執筆のときに Terraform の `plan`・`apply`、AWS、GitHub Actions を実行していない**。
+> 確かめたのは、Python のコード（テストと mypy、手元で API を動かして全部の行が JSON になること、氏名がログに出ないこと）、B-5 にこの章の追加を足した Terraform のコードが `init -backend=false`・`fmt -check`・`validate` を通ること（Terraform 1.17.3、AWS プロバイダー 6.74.0）、`.terraform.lock.hcl` に Linux 用の記録を足せること、ワークフローの YAML の形とアクションの入力の名前だけ。
+> `plan`・`apply`・ワークフローの実行でエラーや想定と違う結果が出たら、エラーの文と、各道具の文書（Terraform の AWS プロバイダー、GitHub Actions、各アクションの README）で直し、直したことを `notes.md` に書く。
 
 > **作った構成には、動かしている間ずっと費用がかかる**（B-4、B-5 と同じ）。CloudWatch のアラームとログにも費用がかかる。手順 14 の片付けまで、1〜2 日で終える。
 
@@ -313,7 +313,7 @@ docker run --rm -p 8000:8000 --env-file .env \
       { name = "MINATO_BACKEND", value = var.backend },
       { name = "MINATO_PROVIDER", value = "bedrock" },
       { name = "AWS_REGION", value = var.region },
-      { name = "LOG_FORMAT", value = "json" },      # B-6: API のログを 1 行 1 件の JSON に
+      { name = "LOG_FORMAT", value = "json" },     # B-6: API のログを 1 行 1 件の JSON に
       { name = "MINATO_LOG_STDOUT", value = "1" }, # B-6: minato の記録をファイルではなく標準出力に
 ```
 
@@ -675,9 +675,9 @@ output "github_deploy_role_arn" {
 
 ```hcl
 # B-6 で足す値
-alarm_email       = "you@example.com"              # アラームの通知を受け取るメールアドレス
-github_repository = "your-name/your-repo"          # GitHub のリポジトリ（owner/name）
-state_bucket      = "minato-tfstate-123456789012"  # 状態ファイルのバケット（手順 7）
+alarm_email       = "you@example.com"             # アラームの通知を受け取るメールアドレス
+github_repository = "your-name/your-repo"         # GitHub のリポジトリ（owner/name）
+state_bucket      = "minato-tfstate-123456789012" # 状態ファイルのバケット（手順 7）
 ```
 
 `.tfvars.example` の値は見本のまま、`terraform.tfvars` に自分の値を入れる。

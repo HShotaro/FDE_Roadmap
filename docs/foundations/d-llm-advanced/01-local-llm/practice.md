@@ -298,7 +298,7 @@ def test_unusable_answer_is_no_answer(content: str, done_reason: str) -> None:
 - 本物の Ollama は使わない。`httpx.MockTransport` で、決まった応答を返す偽物にする。テストは Ollama が無い PC（B-6 の CI など）でも通る
 - 送った中身（スキーマ・温度・問い合わせの囲み方）も確かめる
 
-`practice/pyproject.toml` に、型の検査の設定を足す。
+`practice/pyproject.toml` に、型の検査の設定を足す（B-6 の手順 3 で足してあれば、そのままでよい）。
 
 ```toml
 # 本編のコード（minato、evals）は読み込むが、その中の指摘は出さない

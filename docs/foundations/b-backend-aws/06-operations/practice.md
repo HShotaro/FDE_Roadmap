@@ -21,6 +21,7 @@ B-5 の構成に、次の 3 つを足す。
 | `practice/foundations/b6/jsonlog.py` | ログを 1 行 1 件の JSON で標準出力に出す |
 | `practice/foundations/b6/tests/test_jsonlog.py` | その確認 |
 | `practice/foundations/b1/app.py`（直す） | `LOG_FORMAT=json` で JSON のログに |
+| `practice/pyproject.toml`（足す） | 型の検査で、本編のコードの指摘を出さない設定 |
 | `practice/minato/llm.py`（直す） | `MINATO_LOG_STDOUT=1` で記録を標準出力に |
 | `practice/Dockerfile`（直す） | `foundations/b6/` を入れる |
 | `practice/foundations/b5/monitoring.tf` | 通知の宛先、アラーム、ログから数字を作る設定 |
@@ -228,6 +229,17 @@ def _append(path: Path, entry: dict) -> None:
 
 - 呼び出しの記録（`llm.jsonl` に書いていたもの）は `event=llm_call`、出来事の記録（`events.jsonl`）は種類（`guardrail`、`api_error`）が `event` になる
 - `inputs` と `output` を外す（理論 §2）。手元で動かすとき（環境変数なし）は、今までどおりファイルに全部を書く。ステージ 5 の評価や `monitor.py` はそのまま使える
+
+`practice/pyproject.toml` に、型の検査の設定を足す。
+
+```toml
+# 本編のコード（minato、evals）は読み込むが、その中の指摘は出さない
+[[tool.mypy.overrides]]
+module = ["minato.*", "evals.*"]
+follow_imports = "silent"
+```
+
+B-1 の `backend.py` は、本番の入口（`minato.service`）を読み込む。本編のコードがあると、mypy はそれも読み、本編のコードの中の指摘まで出す（本編のコードは型を細かく書いていない）。執筆のときに本編のコードをそろえて確かめると、設定が無いときは本編の側で 50 件ほどの指摘が出て、`foundations` の検査が通らなかった。手順 11 の CI も同じ `mypy foundations` を実行するので、ここで直しておく。この設定で、本編のコードは読むが、指摘は出さない。
 
 ```sh
 uv run pytest foundations
